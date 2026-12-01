@@ -23,7 +23,7 @@ export default function SplashScreen({ navigation }) {
         
         {/* Basket Icon */}
         <Image
-          source={require('../../assets/images/basket2.png')} 
+          source={require('../../assets/images/basket3.png')} 
           style={styles.basket}
           resizeMode="contain"
         />

@@ -25,7 +25,9 @@ const groupBuys = [
     progress: 0.44,
     contribution: '₦5,250',
     save: '~15%',
+    image: require('../../../assets/images/rice.png'),
   },
+
   {
     id: 2,
     name: 'Beans (100kg Bag)',
@@ -33,7 +35,9 @@ const groupBuys = [
     progress: 0.62,
     contribution: '₦4,800',
     save: '~12%',
+    image: require('../../../assets/images/beans.png'),
   },
+
   {
     id: 3,
     name: 'Cooking Oil (25L)',
@@ -41,6 +45,8 @@ const groupBuys = [
     progress: 0.22,
     contribution: '₦3,250',
     save: '~15%',
+    image:require('../../../assets/images/cooking oil.png'),
+
   },
 ];
 
@@ -109,7 +115,7 @@ export default function HomeScreen() {
 
       {groupBuys.map((item) => (
         <View key={item.id} style={styles.card}>
-          <View style={styles.cardImage} />
+          <Image source={item.image} style={styles.cardImage} />
           <View style={styles.cardContent}>
             <View style={styles.cardTop}>
               <Text style={styles.cardTitle}>{item.name}</Text>
