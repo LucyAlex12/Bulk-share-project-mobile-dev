@@ -1,0 +1,323 @@
+
+import {
+  View,
+  Text,
+  TextInput,
+  Image,
+  StyleSheet,
+  ScrollView,
+  Pressable,
+} from 'react-native';
+
+const categories = [
+  { name: 'Rice' },
+  { name: 'Beans' },
+  { name: 'Oil' },
+  { name: 'Seasoning' },
+  { name: 'Others' },
+];
+
+const groupBuys = [
+  {
+    id: 1,
+    name: 'Rice (50kg Bag)',
+    members: '12 of 20 Members',
+    progress: 0.44,
+    contribution: '₦5,250',
+    save: '~15%',
+  },
+  {
+    id: 2,
+    name: 'Beans (100kg Bag)',
+    members: '18 of 25 Members',
+    progress: 0.62,
+    contribution: '₦4,800',
+    save: '~12%',
+  },
+  {
+    id: 3,
+    name: 'Cooking Oil (25L)',
+    members: '10 of 15 Members',
+    progress: 0.22,
+    contribution: '₦3,250',
+    save: '~15%',
+  },
+];
+
+export default function HomeScreen() {
+  return (
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      {/* Header */}
+      <View style={styles.header}>
+        <View style={styles.logoRow}>
+          <Image
+           source={require('../../../assets/images/basket3.png')} 
+           style={styles.basket}
+           resizeMode="contain"
+            />
+          <View>
+            <Text style={styles.logoText}>
+              <Text style={styles.bulk}>Bulk</Text>
+              <Text style={styles.share}>Share</Text>
+            </Text>
+            <Text style={styles.tagline}>Foodstuff Group-Buying & Sharing Platform</Text>
+          </View>
+        </View>
+        <Pressable style={styles.location}>
+          <Text style={styles.locationText}>📍 Lagos</Text>
+        </Pressable>
+      </View>
+
+      {/* Banner */}
+      <View style={styles.banner}>
+        <View style={styles.bannerText}>
+          <Text style={styles.bannerTitle}>
+            Your food budget goes{'\n'}further <Text style={styles.orange}>together.</Text>
+          </Text>
+          <Text style={styles.bannerSub}>
+            Join group, contribute and buy foodstuffs in bulk at better prices.
+          </Text>
+        </View>
+      </View>
+
+      {/* Search Bar */}
+      <View style={styles.searchBar}>
+        <TextInput
+          placeholder="Search for foodstuff or group buy..."
+          placeholderTextColor="#888"
+          style={styles.searchInput}
+        />
+      </View>
+
+      {/* Categories */}
+      <View style={styles.categories}>
+        {categories.map((cat) => (
+          <Pressable key={cat.name} style={styles.categoryItem}>
+            <View style={styles.categoryIcon} />
+            <Text style={styles.categoryName}>{cat.name}</Text>
+          </Pressable>
+        ))}
+      </View>
+
+      {/* Active Group Buys */}
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>Active Group Buys</Text>
+        <Pressable>
+          <Text style={styles.seeAll}>See all →</Text>
+        </Pressable>
+      </View>
+
+      {groupBuys.map((item) => (
+        <View key={item.id} style={styles.card}>
+          <View style={styles.cardImage} />
+          <View style={styles.cardContent}>
+            <View style={styles.cardTop}>
+              <Text style={styles.cardTitle}>{item.name}</Text>
+              <View style={styles.saveBadge}>
+                <Text style={styles.saveText}>Save {item.save}</Text>
+              </View>
+            </View>
+            <Text style={styles.members}>{item.members}</Text>
+            <View style={styles.progressBar}>
+              
+            </View>
+            <Text style={styles.contribution}>Contribution: {item.contribution}</Text>
+          </View>
+          <Pressable style={styles.joinButton}>
+            <Text style={styles.joinText}>Join →</Text>
+          </Pressable>
+        </View>
+      ))}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F7F5F0',
+    paddingHorizontal: 16,
+  },
+
+  bannerText: {
+  flex: 1,
+},
+ basket: {
+    width: 70,
+    height: 70,
+    marginBottom: 5,
+  },
+
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 20,
+    marginBottom: 16,
+  },
+  logoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  logoIcon: {
+    width: 40,
+    height: 40,
+    marginRight: 8,
+  },
+  logoText: {
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+  bulk: { color: '#2E7D32' },
+  share: { color: '#F57C00' },
+  tagline: {
+    fontSize: 10,
+    color: '#666',
+  },
+  location: {
+    borderWidth: 1,
+    borderColor: '#2E7D32',
+    borderRadius: 20,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  locationText: {
+    color: '#2E7D32',
+    fontWeight: '600',
+  },
+  banner: {
+    backgroundColor: '#1B5E20',
+    borderRadius: 16,
+    padding: 20,
+    marginBottom: 16,
+  },
+  bannerTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: 'white',
+    lineHeight: 28,
+  },
+  orange: { color: '#F57C00' },
+  bannerSub: {
+    color: '#E0E0E0',
+    marginTop: 8,
+    fontSize: 14,
+  },
+  searchBar: {
+    backgroundColor: 'white',
+    borderRadius: 30,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    paddingHorizontal: 16,
+    marginBottom: 16,
+  },
+  searchInput: {
+    height: 48,
+    fontSize: 15,
+  },
+  categories: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 24,
+  },
+  categoryItem: {
+    alignItems: 'center',
+  },
+  categoryIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 12,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    marginBottom: 6,
+  },
+  categoryName: {
+    fontSize: 12,
+    color: '#333',
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#1B5E20',
+  },
+  seeAll: {
+    color: '#1B5E20',
+    fontWeight: '600',
+  },
+  card: {
+    backgroundColor: 'white',
+    borderRadius: 16,
+    padding: 12,
+    marginBottom: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  cardImage: {
+    width: 70,
+    height: 70,
+    borderRadius: 10,
+    backgroundColor: '#eee',
+    marginRight: 12,
+  },
+  cardContent: {
+    flex: 1,
+  },
+  cardTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  cardTitle: {
+    fontWeight: 'bold',
+    fontSize: 15,
+  },
+  saveBadge: {
+    backgroundColor: '#E8F5E9',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  saveText: {
+    color: '#2E7D32',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  members: {
+    color: '#666',
+    fontSize: 13,
+    marginTop: 2,
+  },
+  progressBar: {
+    height: 6,
+    backgroundColor: '#E0E0E0',
+    borderRadius: 3,
+    marginTop: 6,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: '#2E7D32',
+  },
+  contribution: {
+    fontSize: 13,
+    marginTop: 4,
+    color: '#333',
+  },
+  joinButton: {
+    backgroundColor: '#F57C00',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 20,
+    marginLeft: 8,
+  },
+  joinText: {
+    color: 'white',
+    fontWeight: '600',
+  },
+})
