@@ -1,4 +1,5 @@
-
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import {
   View,
   Text,
@@ -10,11 +11,11 @@ import {
 } from 'react-native';
 
 const categories = [
-  { name: 'Rice' },
-  { name: 'Beans' },
-  { name: 'Oil' },
-  { name: 'Seasoning' },
-  { name: 'Others' },
+  { name: 'Rice', image: require('../../../assets/images/ricey.png') },
+  { name: 'Beans', image: require('../../../assets/images/beans2.png') },
+  { name: 'Oil', image: require('../../../assets/images/oil1.png') },
+  { name: 'Seasoning', image: require('../../../assets/images/seasoning.png') },
+  { name: 'Others', image: require('../../../assets/images/others.png') },
 ];
 
 const groupBuys = [
@@ -96,14 +97,20 @@ export default function HomeScreen() {
       </View>
 
       {/* Categories */}
-      <View style={styles.categories}>
-        {categories.map((cat) => (
-          <Pressable key={cat.name} style={styles.categoryItem}>
-            <View style={styles.categoryIcon} />
-            <Text style={styles.categoryName}>{cat.name}</Text>
-          </Pressable>
-        ))}
-      </View>
+<View style={styles.categories}>
+  {categories.map((cat) => (
+    <Pressable key={cat.name} style={styles.categoryItem}>
+      <Image 
+        source={cat.image} 
+        style={{ width: 56, height: 56 }} 
+        resizeMode="contain" 
+      />
+      <Text style={styles.categoryName}>{cat.name}</Text>
+    </Pressable>
+  ))}
+</View>
+
+      
 
       {/* Active Group Buys */}
       <View style={styles.sectionHeader}>
@@ -134,6 +141,33 @@ export default function HomeScreen() {
           </Pressable>
         </View>
       ))}
+
+    {/* Features */}
+<View style={styles.features}>
+  <Pressable 
+    style={styles.featureCard} 
+    onPress={() => router.push('/verified-sellers')}
+  >
+    <Ionicons name="shield-checkmark" size={28} color="#2E7D32" />
+    <Text style={styles.featureText}>Verified{'\n'}Sellers</Text>
+  </Pressable>
+
+  <Pressable 
+    style={styles.featureCard} 
+    onPress={() => router.push('/live-prices')}
+  >
+    <Ionicons name="stats-chart" size={28} color="#2E7D32" />
+    <Text style={styles.featureText}>Live Market{'\n'}Prices</Text>
+  </Pressable>
+
+  <Pressable 
+    style={styles.featureCard} 
+    onPress={() => router.push('/payment-tracking')}
+  >
+    <Ionicons name="card" size={28} color="#2E7D32" />
+    <Text style={styles.featureText}>Payment{'\n'}Tracking</Text>
+  </Pressable>
+</View>
     </ScrollView>
   );
 }
@@ -149,8 +183,8 @@ const styles = StyleSheet.create({
   flex: 1,
 },
  basket: {
-    width: 70,
-    height: 70,
+    width: 50,
+    height: 50,
     marginBottom: 5,
   },
 
@@ -222,13 +256,20 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   categories: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 24,
-  },
-  categoryItem: {
-    alignItems: 'center',
-  },
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  paddingHorizontal: 12,
+  marginBottom: 20,
+},
+categoryItem: {
+  alignItems: 'center',
+  backgroundColor: '#F8F6F3',
+  borderRadius: 16,
+  paddingVertical: 12,
+  paddingHorizontal: 8,
+  width: 68,
+},
+  
   categoryIcon: {
     width: 60,
     height: 60,
@@ -239,9 +280,11 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   categoryName: {
-    fontSize: 12,
-    color: '#333',
-  },
+  marginTop: 6,
+  fontSize: 12,
+  color: '#333',
+  fontWeight: '500',
+},
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -326,4 +369,30 @@ const styles = StyleSheet.create({
     color: 'white',
     fontWeight: '600',
   },
+
+  features: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  marginTop: 24,
+  marginBottom: 30,
+  gap: 12,
+},
+featureCard: {
+  flex: 1,
+  backgroundColor: '#F1F8E9',
+  borderRadius: 16,
+  paddingVertical: 16,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
+featureIcon: {
+  marginBottom: 8,
+},
+featureText: {
+  fontSize: 13,
+  fontWeight: '600',
+  color: '#1B5E20',
+  textAlign: 'center',
+  lineHeight: 18,
+},
 })
