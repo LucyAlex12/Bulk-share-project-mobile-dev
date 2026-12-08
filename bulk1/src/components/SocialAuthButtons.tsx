@@ -7,6 +7,19 @@ import { supabase, getAuthRedirectUrl } from '../lib/supabase';
 
 type Props = { onError: (message: string) => void };
 
+async function continueAfterOAuth() {
+  const { data, error } = await supabase.auth.getUser();
+  if (error) throw error;
+  if (!data.user) throw new Error('We could not retrieve your BulkShare account. Please try again.');
+
+  // This user-editable metadata flag is only for onboarding flow, never for access control.
+  if (data.user.user_metadata?.bulkshare_password_set !== true) {
+    router.replace('/create-password');
+  } else {
+    router.replace('/tabs/home');
+  }
+}
+
 export default function SocialAuthButtons({ onError }: Props) {
   const [providerLoading, setProviderLoading] = useState<'google' | 'apple' | null>(null);
 
@@ -30,14 +43,15 @@ export default function SocialAuthButtons({ onError }: Props) {
         const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
         if (result.type !== 'success' || !result.url) return;
         const callbackUrl = new URL(result.url);
-        const authError = callbackUrl.searchParams.get('error_description');
+        const authError = callbackUrl.searchParams.get('error_description') || callbackUrl.searchParams.get('error');
         if (authError) throw new Error(authError);
         const code = callbackUrl.searchParams.get('code');
         if (!code) throw new Error('Sign-in could not be completed. Please try again.');
         const { error: sessionError } = await supabase.auth.exchangeCodeForSession(code);
         if (sessionError) throw sessionError;
-        router.replace('/tabs/home');
+        await continueAfterOAuth();
       }
+      // On web, Supabase redirects the browser to /auth/callback.
     } catch (err) {
       onError(err instanceof Error ? err.message : 'Social sign-in failed. Please try again.');
     } finally {
