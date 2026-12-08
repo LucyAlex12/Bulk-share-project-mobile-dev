@@ -19,7 +19,7 @@ export default function Signup() {
 
   const submit = async () => {
     if (loading) return;
-    if (!name.trim() || !/^\\S+@\\S+\\.\\S+$/.test(email.trim()) || phone.replace(/\\D/g, '').length < 10 || password.length < 8 || password !== confirm || !agree) {
+    if (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim()) || phone.replace(/\D/g, '').length < 10 || password.length < 8 || password !== confirm || !agree) {
       setError('Please check your details, use matching passwords of at least 8 characters, and accept the terms.');
       return;
     }
