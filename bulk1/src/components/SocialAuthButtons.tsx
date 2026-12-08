@@ -50,10 +50,10 @@ export default function SocialAuthButtons({ onError }: Props) {
       <View style={styles.divider}><View style={styles.line} /><Text style={styles.or}>OR CONTINUE WITH</Text><View style={styles.line} /></View>
       <View style={styles.buttons}>
         <Pressable accessibilityRole="button" disabled={!!providerLoading} onPress={() => continueWith('google')} style={styles.button}>
-          {providerLoading === 'google' ? <ActivityIndicator color="#176344" /> : <><Ionicons name="logo-google" size={20} color="#4285F4" /><Text style={styles.label}>Google</Text></>}
+          {providerLoading === 'google' ? <ActivityIndicator color="#176344" /> : <><Ionicons name="logo-google" size={20} color="#4285F4" /><Text style={styles.label}>Continue with Google</Text></>}
         </Pressable>
         <Pressable accessibilityRole="button" disabled={!!providerLoading} onPress={() => continueWith('apple')} style={styles.button}>
-          {providerLoading === 'apple' ? <ActivityIndicator color="#176344" /> : <><Ionicons name="logo-apple" size={22} color="#17251C" /><Text style={styles.label}>Apple</Text></>}
+          {providerLoading === 'apple' ? <ActivityIndicator color="#176344" /> : <><Ionicons name="logo-apple" size={22} color="#17251C" /><Text style={styles.label}>Continue with Apple</Text></>}
         </Pressable>
       </View>
     </View>
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   divider: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 15 },
   line: { flex: 1, height: 1, backgroundColor: '#6AA184' },
   or: { color: '#D7E6DC', fontSize: 10, fontWeight: '700', letterSpacing: 1 },
-  buttons: { flexDirection: 'row', gap: 12 },
+  buttons: { flexDirection: 'column', gap: 10 },
   button: { flex: 1, minHeight: 52, borderRadius: 10, backgroundColor: '#FFF9F1', borderWidth: 1, borderColor: '#E8E2D8', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9 },
   label: { color: '#24362B', fontSize: 14, fontWeight: '800' },
 });
