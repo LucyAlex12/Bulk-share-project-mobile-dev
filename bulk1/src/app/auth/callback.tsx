@@ -4,22 +4,21 @@ import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { supabase } from '../../lib/supabase';
 
 export default function AuthCallback() {
-  const { code, type, error_description } = useLocalSearchParams<{
+  const { code, error_description } = useLocalSearchParams<{
     code?: string;
-    type?: string;
     error_description?: string;
   }>();
-  const [message, setMessage] = useState('Completing your email confirmation…');
+  const [message, setMessage] = useState('Completing your sign-in…');
 
   useEffect(() => {
     let active = true;
     (async () => {
       if (error_description) {
-        setMessage(String(error_description).replace(/\+/g, ' '));
+        setMessage(String(error_description).replace(/\\+/g, ' '));
         return;
       }
       if (!code) {
-        setMessage('This confirmation link is incomplete or has expired. Please request a new email.');
+        setMessage('This sign-in link is incomplete or has expired. Please try again.');
         return;
       }
       const { error } = await supabase.auth.exchangeCodeForSession(String(code));
@@ -28,8 +27,20 @@ export default function AuthCallback() {
         setMessage(error.message);
         return;
       }
-      router.replace('/tabs/home');
-    })();
+      const { data, error: userError } = await supabase.auth.getUser();
+      if (!active) return;
+      if (userError || !data.user) {
+        setMessage(userError?.message || 'We could not load your account. Please sign in again.');
+        return;
+      }
+      if (data.user.user_metadata?.bulkshare_password_set !== true) {
+        router.replace('/create-password');
+      } else {
+        router.replace('/tabs/home');
+      }
+    })().catch((err) => {
+      if (active) setMessage(err instanceof Error ? err.message : 'We could not complete sign-in.');
+    });
     return () => { active = false; };
   }, [code, error_description]);
 
