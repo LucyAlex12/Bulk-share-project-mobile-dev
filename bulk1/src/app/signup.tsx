@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { router } from 'expo-router';
 import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndicator, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { supabase, supabaseConfigured } from '../lib/supabase';
+import { supabase, supabaseConfigured, getAuthRedirectUrl } from '../lib/supabase';
 
 export default function Signup() {
   const { width } = useWindowDimensions();
@@ -36,7 +36,7 @@ export default function Signup() {
         password,
         options: {
           data: { full_name: name.trim(), phone: phone.trim() },
-          emailRedirectTo: 'bulkshare://auth/callback',
+          emailRedirectTo: getAuthRedirectUrl(),
         },
       });
       if (signUpError) throw signUpError;
