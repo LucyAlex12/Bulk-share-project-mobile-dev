@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
-import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndicator, Alert, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
+import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndicator, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { supabase, supabaseConfigured } from '../lib/supabase';
 
@@ -44,11 +44,7 @@ export default function Signup() {
       if (data.session) {
         router.replace('/tabs/home');
       } else {
-        Alert.alert(
-          'Check your email',
-          'Your account request was received. Open the confirmation link sent to your email to activate your account.',
-          [{ text: 'OK', onPress: () => router.replace('/welcomepage') }],
-        );
+        router.replace({ pathname: '/check-email', params: { email: email.trim().toLowerCase() } });
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'We could not create your account. Please try again.';
