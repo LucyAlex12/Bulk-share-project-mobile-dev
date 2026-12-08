@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { View, Text, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { supabase, supabaseConfigured } from '../lib/supabase';
+import { supabase, supabaseConfigured, getAuthRedirectUrl } from '../lib/supabase';
 
 export default function CheckEmail() {
   const { email } = useLocalSearchParams<{ email?: string }>();
@@ -19,7 +19,7 @@ export default function CheckEmail() {
       const { error: resendError } = await supabase.auth.resend({
         type: 'signup',
         email: String(email),
-        options: { emailRedirectTo: 'bulkshare://auth/callback' },
+        options: { emailRedirectTo: getAuthRedirectUrl() },
       });
       if (resendError) throw resendError;
       setMessage('A new confirmation email has been requested. Check your inbox and spam folder.');
