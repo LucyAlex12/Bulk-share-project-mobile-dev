@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { router } from 'expo-router';
 import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndicator, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import SocialAuthButtons from '../components/SocialAuthButtons';
 import { supabase, supabaseConfigured } from '../lib/supabase';
 
 export default function Signup() {
@@ -92,6 +93,7 @@ export default function Signup() {
           <Pressable style={[s.button, loading && s.buttonDisabled]} disabled={loading} onPress={submit}>
             {loading ? <><ActivityIndicator color="#fff" /><Text style={s.buttonText}>Creating your account…</Text></> : <Text style={s.buttonText}>Create account</Text>}
           </Pressable>
+          <SocialAuthButtons onError={setError} />
           <View style={s.footer}><Text style={s.small}>Already have an account? </Text><Pressable onPress={() => router.replace('/welcomepage')}><Text style={s.link}>Sign in</Text></Pressable></View>
         </ScrollView>
       </KeyboardAvoidingView>
