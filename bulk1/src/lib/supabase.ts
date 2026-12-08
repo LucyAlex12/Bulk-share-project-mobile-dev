@@ -17,7 +17,13 @@ const webStorage: SupportedStorage = {
   removeItem: async (key) => { if (typeof localStorage !== 'undefined') localStorage.removeItem(key); },
 };
 
-export const supabaseConfigured = Boolean(url && publishableKey);\n\nexport const getAuthRedirectUrl = () =>\n  Platform.OS === 'web' && typeof window !== 'undefined'\n    ? `${window.location.origin}/auth/callback`\n    : 'bulkshare://auth/callback';
+export const supabaseConfigured = Boolean(url && publishableKey);
+
+export const getAuthRedirectUrl = () =>
+  Platform.OS === 'web' && typeof window !== 'undefined'
+    ? `${window.location.origin}/auth/callback`
+    : 'bulkshare://auth/callback';
+
 export const supabase = createClient(
   url || 'https://placeholder.supabase.co',
   publishableKey || 'placeholder-publishable-key',
