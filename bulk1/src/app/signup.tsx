@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { router } from 'expo-router';
 import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndicator, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { supabase, supabaseConfigured, getAuthRedirectUrl } from '../lib/supabase';
+import { supabase, supabaseConfigured } from '../lib/supabase';
 
 export default function Signup() {
   const { width } = useWindowDimensions();
@@ -36,7 +36,6 @@ export default function Signup() {
         password,
         options: {
           data: { full_name: name.trim(), phone: phone.trim() },
-          emailRedirectTo: getAuthRedirectUrl(),
         },
       });
       if (signUpError) throw signUpError;
@@ -44,7 +43,7 @@ export default function Signup() {
       if (data.session) {
         router.replace('/tabs/home');
       } else {
-        router.replace({ pathname: '/check-email', params: { email: email.trim().toLowerCase() } });
+        router.replace({ pathname: '/verify-email', params: { email: email.trim().toLowerCase() } });
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'We could not create your account. Please try again.';
