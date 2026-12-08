@@ -1,3 +1,31 @@
-import {router} from 'expo-router'; import {View,Text,Pressable,StyleSheet} from 'react-native'; import {Ionicons} from '@expo/vector-icons';
-export default function PaymentStatus(){return <View style={s.page}><View style={s.circle}><Ionicons name="information" size={48} color="#fff"/></View><Text style={s.title}>Payment not verified</Text><Text style={s.sub}>BulkShare is currently a demo. No bank transfer or payment has been received or verified, and this order has not been marked as paid.</Text><Pressable style={s.primary} onPress={()=>router.replace('/tabs/orders')}><Text style={s.primaryText}>View demo orders</Text></Pressable><Pressable style={s.secondary} onPress={()=>router.replace('/tabs/home')}><Text style={s.secondaryText}>Back to home</Text></Pressable></View>}
-const s=StyleSheet.create({page:{flex:1,backgroundColor:'#FFF3E6',alignItems:'center',justifyContent:'center',padding:25},circle:{width:100,height:100,borderRadius:50,backgroundColor:'#D58A28',alignItems:'center',justifyContent:'center',marginBottom:20},title:{fontSize:22,fontWeight:'900',color:'#1E3326',marginTop:12},sub:{fontSize:12,color:'#7A867B',textAlign:'center',lineHeight:19,marginTop:8},primary:{backgroundColor:'#F7941D',borderRadius:9,padding:14,alignItems:'center',width:'100%',marginTop:35},primaryText:{fontSize:12,color:'#fff',fontWeight:'900'},secondary:{borderWidth:1,borderColor:'#B8CDBB',borderRadius:9,padding:13,alignItems:'center',width:'100%',marginTop:10},secondaryText:{fontSize:11,color:'#236744',fontWeight:'800'}});
+import {useEffect,useState} from 'react';
+import {router,useLocalSearchParams} from 'expo-router';
+import {View,Text,Pressable,StyleSheet,ActivityIndicator} from 'react-native';
+import {Ionicons} from '@expo/vector-icons';
+type Status='checking'|'verified'|'failed';
+export default function PaymentStatus(){
+ const {reference}=useLocalSearchParams<{reference?:string}>();
+ const [status,setStatus]=useState<Status>('checking');
+ const [message,setMessage]=useState('Checking your payment directly with Paystack…');
+ const [amount,setAmount]=useState<number|undefined>();
+ useEffect(()=>{
+  let active=true;
+  if(!reference){setStatus('failed');setMessage('No Paystack transaction reference was returned. No payment has been confirmed.');return;}
+  fetch(`/api/paystack/verify?reference=${encodeURIComponent(reference)}`)
+   .then(async r=>{const data=await r.json();if(!r.ok)throw new Error(data.error||'Payment verification failed.');return data;})
+   .then(data=>{if(!active)return;if(data.verified){setStatus('verified');setMessage('Paystack has confirmed your payment.');setAmount(data.amount);}else{setStatus('failed');setMessage(data.message||'Paystack has not confirmed this payment.');}})
+   .catch(error=>{if(active){setStatus('failed');setMessage(error?.message||'We could not verify this payment. Please check your Paystack receipt and try again.');}});
+  return()=>{active=false;};
+ },[reference]);
+ const good=status==='verified';
+ return <View style={s.page}>
+  <View style={[s.circle,good?s.success:s.warning]}>{status==='checking'?<ActivityIndicator color="#fff" size="large"/>:<Ionicons name={good?'checkmark':'alert-circle'} size={48} color="#fff"/>}</View>
+  <Text style={s.title}>{status==='checking'?'Verifying payment':good?'Payment successful':'Payment not verified'}</Text>
+  <Text style={s.sub}>{message}</Text>
+  {good&&amount!==undefined&&<Text style={s.amount}>NGN {amount.toLocaleString('en-NG')}</Text>}
+  {!!reference&&<Text style={s.reference}>Reference: {reference}</Text>}
+  <Pressable style={s.primary} onPress={()=>router.replace('/tabs/orders')}><Text style={s.primaryText}>View Orders</Text></Pressable>
+  <Pressable style={s.secondary} onPress={()=>router.replace('/tabs/home')}><Text style={s.secondaryText}>Back to home</Text></Pressable>
+ </View>;
+}
+const s=StyleSheet.create({page:{flex:1,backgroundColor:'#FFF3E6',alignItems:'center',justifyContent:'center',padding:25},circle:{width:100,height:100,borderRadius:50,alignItems:'center',justifyContent:'center',marginBottom:20},success:{backgroundColor:'#178447'},warning:{backgroundColor:'#D58A28'},title:{fontSize:22,fontWeight:'900',color:'#1E3326',marginTop:12},sub:{fontSize:12,color:'#7A867B',textAlign:'center',lineHeight:19,marginTop:8},amount:{fontSize:18,fontWeight:'900',color:'#176344',marginTop:14},reference:{fontSize:9,color:'#657569',marginTop:12,textAlign:'center'},primary:{backgroundColor:'#F7941D',borderRadius:9,padding:14,alignItems:'center',width:'100%',marginTop:35},primaryText:{fontSize:12,color:'#fff',fontWeight:'900'},secondary:{borderWidth:1,borderColor:'#B8CDBB',borderRadius:9,padding:13,alignItems:'center',width:'100%',marginTop:10},secondaryText:{fontSize:11,color:'#236744',fontWeight:'800'}});
