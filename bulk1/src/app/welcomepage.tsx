@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, StatusBar, ActivityIndicator, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { supabase, supabaseConfigured } from '../lib/supabase';
 
 export default function Login() {
+  const { registered } = useLocalSearchParams<{ registered?: string }>();
   const { width } = useWindowDimensions();
   const compact = width < 360;
   const [email, setEmail] = useState('');
@@ -43,6 +44,7 @@ export default function Login() {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[s.inner, { paddingHorizontal: compact ? 20 : 26 }]} showsVerticalScrollIndicator={false}>
         <Text style={s.title}>Welcome back!</Text>
         <Text style={s.sub}>Join group buys and make your food budget go further.</Text>
+        {registered === '1' && <Text style={s.notice}>Your account has been created. Log in with your email and password.</Text>}
         <View style={s.field}><Ionicons name="mail-outline" size={20} color="#C9DFD0" /><TextInput value={email} onChangeText={setEmail} placeholder="Email address" placeholderTextColor="#B5CDBF" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} style={s.input} /></View>
         <View style={s.field}><Ionicons name="lock-closed-outline" size={20} color="#C9DFD0" /><TextInput value={password} onChangeText={setPassword} placeholder="Password" placeholderTextColor="#B5CDBF" secureTextEntry={!show} autoCapitalize="none" style={s.input} /><Pressable onPress={() => setShow(!show)} hitSlop={10}><Ionicons name={show ? 'eye-off' : 'eye'} color="#C9DFD0" size={21} /></Pressable></View>
         <View style={s.row}><View /><Pressable onPress={() => router.push('/forgotpage')}><Text style={s.link}>Forgot password?</Text></Pressable></View>
@@ -73,4 +75,5 @@ const s = StyleSheet.create({
   primaryText: { color: '#fff', fontWeight: '800', fontSize: 16 },
   footer: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: 28, minHeight: 44 },
   error: { color: '#FFE0D9', fontSize: 13, lineHeight: 19, marginTop: 8 },
+  notice: { color: '#B9F2CE', fontSize: 13, lineHeight: 19, marginBottom: 14 },
 });
