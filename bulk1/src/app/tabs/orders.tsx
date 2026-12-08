@@ -1,9 +1,8 @@
-import { View, Text } from 'react-native';
-
-export default function Home() {
-  return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>orders Screen</Text>
-    </View>
-  );
-}
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { ScrollView, View, Text, Pressable, StyleSheet } from 'react-native';
+const orders=[{id:'BS-2048',name:'Mama Gold Rice • 10kg',date:'Placed 06 Dec 2026',price:'₦5,250',status:'Contributing',step:1},{id:'BS-1982',name:'Honey Beans • 5kg',date:'Placed 28 Nov 2026',price:'₦4,800',status:'Ready for pickup',step:3},{id:'BS-1871',name:'Vegetable Oil • 5L',date:'Placed 12 Nov 2026',price:'₦3,250',status:'Completed',step:4}];
+export default function OrdersScreen(){return <ScrollView style={s.page} contentContainerStyle={s.content}><Text style={s.eyebrow}>YOUR PURCHASES</Text><Text style={s.title}>My orders</Text><Text style={s.sub}>Follow every contribution from group checkout to collection.</Text>
+{orders.map(o=><View key={o.id} style={s.card}><View style={s.top}><View style={s.icon}><Ionicons name="receipt-outline" size={23} color="#246333"/></View><View style={{flex:1}}><Text style={s.name}>{o.name}</Text><Text style={s.date}>{o.id} · {o.date}</Text></View><Text style={[s.status,o.step===4&&s.done]}>{o.status}</Text></View><View style={s.bottom}><Text style={s.price}>{o.price}</Text><Pressable style={s.link} onPress={()=>router.push(o.step===3?'/pickup':'/payment-tracking')}><Text style={s.linkText}>View details</Text><Ionicons name="arrow-forward" size={14} color="#E87922"/></Pressable></View></View>)}
+</ScrollView>}
+const s=StyleSheet.create({page:{flex:1,backgroundColor:'#F8F7F2'},content:{padding:20,paddingBottom:35},eyebrow:{fontSize:11,letterSpacing:1.3,color:'#E17A21',fontWeight:'800',marginTop:14},title:{fontSize:30,fontWeight:'800',color:'#183F25',marginTop:5},sub:{fontSize:14,color:'#737A72',lineHeight:21,marginTop:7,marginBottom:22},card:{backgroundColor:'#fff',borderRadius:18,padding:16,marginBottom:13},top:{flexDirection:'row',alignItems:'center',gap:11},icon:{width:46,height:46,borderRadius:14,backgroundColor:'#EAF4E8',alignItems:'center',justifyContent:'center'},name:{fontSize:14,fontWeight:'800',color:'#263229'},date:{fontSize:11,color:'#8A9189',marginTop:4},status:{fontSize:10,fontWeight:'800',color:'#D87920',backgroundColor:'#FFF2E3',paddingHorizontal:9,paddingVertical:6,borderRadius:12,overflow:'hidden'},done:{color:'#28713A',backgroundColor:'#EAF4E8'},bottom:{borderTopWidth:1,borderTopColor:'#F0F1ED',marginTop:15,paddingTop:12,flexDirection:'row',justifyContent:'space-between',alignItems:'center'},price:{fontSize:16,fontWeight:'900',color:'#1B5E20'},link:{flexDirection:'row',alignItems:'center',gap:5},linkText:{fontSize:12,color:'#E87922',fontWeight:'800'}});
