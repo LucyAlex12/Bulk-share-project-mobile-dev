@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, StatusBar, ActivityIndicator, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import SocialAuthButtons from '../components/SocialAuthButtons';
 import { supabase, supabaseConfigured } from '../lib/supabase';
 
 export default function Login() {
@@ -50,6 +51,7 @@ export default function Login() {
         <View style={s.row}><View /><Pressable onPress={() => router.push('/forgotpage')}><Text style={s.link}>Forgot password?</Text></Pressable></View>
         {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
         <Pressable style={[s.primary, loading && { opacity: 0.75 }]} disabled={loading} onPress={submit}>{loading ? <><ActivityIndicator color="#fff" /><Text style={s.primaryText}>Signing in…</Text></> : <Text style={s.primaryText}>Log in</Text>}</Pressable>
+        <SocialAuthButtons onError={setError} />
         <View style={s.footer}><Text style={s.small}>Don't have an account? </Text><Pressable onPress={() => router.push('/signup')}><Text style={s.link}>Sign up</Text></Pressable></View>
       </ScrollView>
     </KeyboardAvoidingView>
