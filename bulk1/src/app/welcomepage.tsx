@@ -15,7 +15,7 @@ export default function Login() {
 
   const submit = async () => {
     if (loading) return;
-    if (!/^\\S+@\\S+\\.\\S+$/.test(email.trim()) || password.length < 8) {
+    if (!/^\S+@\S+\.\S+$/.test(email.trim()) || password.length < 8) {
       setError('Enter a valid email address and a password of at least 8 characters.');
       return;
     }
