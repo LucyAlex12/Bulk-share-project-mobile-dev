@@ -41,10 +41,10 @@ export default function Signup() {
       if (signUpError) throw signUpError;
       if (!data.user) throw new Error('Supabase did not return an account. Please try again.');
       if (data.session) {
-        router.replace('/tabs/home');
-      } else {
-        router.replace({ pathname: '/verify-email', params: { email: email.trim().toLowerCase() } });
+        const { error: signOutError } = await supabase.auth.signOut();
+        if (signOutError) throw signOutError;
       }
+      router.replace({ pathname: '/welcomepage', params: { registered: '1' } });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'We could not create your account. Please try again.';
       setError(message);
