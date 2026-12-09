@@ -5,12 +5,12 @@ import {Ionicons} from '@expo/vector-icons';
 import {supabase} from '../lib/supabase';
 
 const PRODUCT_SUGGESTIONS = [
-  {name:'Rice', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/images/rice.png'},
-  {name:'Beans', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/images/beans.png'},
-  {name:'Vegetable oil', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/images/cooking%20oil.png'},
-  {name:'Cooking oil', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/images/cooking%20oil.png'},
-  {name:'Palm oil', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/images/oil1.png'},
-  {name:'Seasoning cubes', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/images/seasoning.png'},
+  {name:'Rice', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/assets/images/ricey.png'},
+  {name:'Beans', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/assets/images/beans2.png'},
+  {name:'Vegetable oil', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/assets/images/cooking%20oil.png'},
+  {name:'Cooking oil', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/assets/images/cooking%20oil.png'},
+  {name:'Palm oil', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/assets/images/oil1.png'},
+  {name:'Seasoning cubes', imageUrl:'https://raw.githubusercontent.com/LucyAlex12/Bulk-share-project-mobile-dev/feat/bulkshare-complete-ui/bulk1/assets/images/seasoning.png'},
 ];
 
 export default function CreateGroup(){
