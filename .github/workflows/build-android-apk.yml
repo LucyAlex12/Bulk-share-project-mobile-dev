@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - build/bulkshare-android-apk
 
 jobs:
@@ -23,7 +24,7 @@ jobs:
           cache: npm
           cache-dependency-path: bulk1/package-lock.json
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Configure or link Expo project
         run: npx eas-cli@latest init --non-interactive
         env:
