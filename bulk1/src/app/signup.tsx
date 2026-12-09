@@ -32,11 +32,13 @@ export default function Signup() {
     setLoading(true);
     setError('');
     try {
+      const phoneDigits = phone.replace(/\D/g, '');
+      const normalizedPhone = phoneDigits.startsWith('234') ? '+' + phoneDigits : phoneDigits.startsWith('0') ? '+234' + phoneDigits.slice(1) : '+234' + phoneDigits;
       const { data, error: signUpError } = await supabase.auth.signUp({
         email: email.trim().toLowerCase(),
         password,
         options: {
-          data: { full_name: name.trim(), phone: phone.trim() },
+          data: { full_name: name.trim(), phone: normalizedPhone },
         },
       });
       if (signUpError) throw signUpError;
