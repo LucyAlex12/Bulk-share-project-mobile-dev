@@ -15,7 +15,7 @@ const categories = [
   { name: 'Beans', image: require('../../../assets/images/beans2.png') },
   { name: 'Oil', image: require('../../../assets/images/oil1.png') },
   { name: 'Seasoning', image: require('../../../assets/images/seasoning.png') },
-  { name: 'Others', image: require('../../../assets/images/others.png') },
+  { name: 'Others', image: require('../../../assets/images/others.jpg') },
 ];
 
 const groupBuys = [

@@ -11,9 +11,9 @@ import { Ionicons } from '@expo/vector-icons';
 
 const claimedMembers = [
   { id: 1, image: require('../../assets/images/user1.png') }, 
-  { id: 2, image: require('../../assets/images/user2.png') },
+  { id: 2, image: require('../../assets/images/user2.jpg') },
   { id: 3, image: require('../../assets/images/user3.png') },
-  { id: 4, image: require('../../assets/images/user4.png') },
+  { id: 4, image: require('../../assets/images/user4.jpg') },
 ];
 
 export default function ProductDetail() {
