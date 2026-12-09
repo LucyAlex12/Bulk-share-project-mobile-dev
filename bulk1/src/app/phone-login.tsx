@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { supabase, supabaseConfigured } from '../lib/supabase';
 
 function normalizePhone(value: string) {
-  const digits = value.replace(/\\D/g, '');
+  const digits = value.replace(/\D/g, '');
   if (digits.startsWith('234')) return digits;
   if (digits.startsWith('0')) return '234' + digits.slice(1);
   return '234' + digits;
@@ -20,7 +20,7 @@ export default function PhoneLogin() {
 
   const submit = async () => {
     if (loading) return;
-    const digits = phone.replace(/\\D/g, '');
+    const digits = phone.replace(/\D/g, '');
     if (digits.length < 10 || password.length < 8) {
       setError('Enter your registered phone number and password.');
       return;
