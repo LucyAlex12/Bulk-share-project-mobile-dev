@@ -51,6 +51,7 @@ export default function Login() {
         <View style={s.row}><View /><Pressable onPress={() => router.push('/forgotpage')}><Text style={s.link}>Forgot password?</Text></Pressable></View>
         {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
         <Pressable style={[s.primary, loading && { opacity: 0.75 }]} disabled={loading} onPress={submit}>{loading ? <><ActivityIndicator color="#fff" /><Text style={s.primaryText}>Signing in…</Text></> : <Text style={s.primaryText}>Log in</Text>}</Pressable>
+        <Pressable style={s.phoneLoginLink} onPress={() => router.push("/phone-login")}><Text style={s.phoneLoginText}>Log in with phone number</Text></Pressable>
         <SocialAuthButtons onError={setError} />
         <View style={s.footer}><Text style={s.small}>Don't have an account? </Text><Pressable onPress={() => router.push('/signup')}><Text style={s.link}>Sign up</Text></Pressable></View>
       </ScrollView>
@@ -75,6 +76,8 @@ const s = StyleSheet.create({
   link: { fontSize: 14, color: '#F6A13A', fontWeight: '800' },
   primary: { backgroundColor: '#F7941D', minHeight: 54, borderRadius: 10, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 10, marginTop: 22 },
   primaryText: { color: '#fff', fontWeight: '800', fontSize: 16 },
+  phoneLoginLink: { alignItems: "center", paddingTop: 18, paddingBottom: 2 },
+  phoneLoginText: { color: "#F6A13A", fontSize: 14, fontWeight: "800" },
   footer: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: 28, minHeight: 44 },
   error: { color: '#FFE0D9', fontSize: 13, lineHeight: 19, marginTop: 8 },
   notice: { color: '#B9F2CE', fontSize: 13, lineHeight: 19, marginBottom: 14 },
