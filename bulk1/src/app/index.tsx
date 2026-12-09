@@ -7,7 +7,7 @@ export default function Landing(){
     <View style={s.overlay}/>
     <View style={s.content}>
       <View style={s.brand}><Text style={s.logo}><Text style={s.bulk}>Bulk</Text><Text style={s.share}>Share</Text></Text></View>
-      <Text style={s.tagline}>Foodstuff Group-Buying & Sharing Platform</Text>
+      <Text style={s.tagline}>Foodstuff Group-Buying &amp; Sharing Platform</Text>
       <Pressable style={s.button} onPress={()=>router.replace('/welcomepage')}>
         <Text style={s.buttonText}>Get Started</Text>
       </Pressable>
