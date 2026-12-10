@@ -2,8 +2,8 @@ import { createClient, type SupportedStorage } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 
-const url = process.env.EXPO_PUBLIC_SUPABASE_URL || '';
-const publishableKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '';
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://tyrnaozzhnlrkcsiwdii.supabase.co';
+const publishableKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_0J3nefN3t00x5TkqwC1rsQ_bzWPSM5p';
 
 const nativeStorage: SupportedStorage = {
   getItem: (key) => SecureStore.getItemAsync(key),
