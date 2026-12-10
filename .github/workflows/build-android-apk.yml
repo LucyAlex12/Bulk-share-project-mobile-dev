@@ -1,4 +1,4 @@
-name: Build BulkShare Android APK
+name: Build BulkShare Android APK (complete app)
 
 on:
   workflow_dispatch:
