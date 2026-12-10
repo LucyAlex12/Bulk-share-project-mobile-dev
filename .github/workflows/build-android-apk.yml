@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - build/bulkshare-android-apk
+      - build/bulkshare-wallet-final
 
 jobs:
   build:
