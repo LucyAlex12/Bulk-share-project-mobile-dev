@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    name: Build APK with Expo EAS
+    name: Build Android APK
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -17,29 +17,39 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: bulk1/package-lock.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Configure or link Expo project
-        run: npx eas-cli@latest init --non-interactive --force
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-      - name: Build Android APK
-        run: npx eas-cli@latest build --platform android --profile preview --non-interactive --wait
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-      - name: Download APK
-        run: npx eas-cli@latest build:download --platform android --latest --output ./BulkShare.apk
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-      - name: Upload APK artifact
+        run: npm ci --no-audit --no-fund
+
+      - name: Correct mislabeled JPEG assets
+        run: node scripts/fix-image-extensions.cjs
+
+      - name: Generate native Android project
+        run: npx expo prebuild --platform android --non-interactive
+
+      - name: Build debug APK
+        working-directory: bulk1/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BulkShare-Android-APK
-          path: bulk1/BulkShare.apk
+          path: bulk1/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
