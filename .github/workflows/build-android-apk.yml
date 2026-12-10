@@ -38,7 +38,7 @@ jobs:
           ls "$ANDROID_HOME"
 
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm install --no-audit --no-fund
 
       - name: Correct mislabeled JPEG assets
         run: node scripts/fix-image-extensions.cjs
